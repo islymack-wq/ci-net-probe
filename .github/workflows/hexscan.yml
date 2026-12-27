@@ -83,7 +83,12 @@ jobs:
                  ("Referer", "https://hathor.casino/admin.html"), ("Origin", "https://hathor.casino"),
                  ("Connection", "keep-alive")]
           ctx = ssl.create_default_context()
-          fmt = (lambda i: "%06X" % i) if KS == "h6u" else (lambda i: "%06x" % i)
+          if KS == "h6u": fmt = lambda i: "%06X" % i
+          elif KS == "h6l": fmt = lambda i: "%06x" % i
+          elif KS == "d7": fmt = lambda i: "%07d" % i
+          elif KS == "h7l": fmt = lambda i: "%07x" % i
+          elif KS == "h7u": fmt = lambda i: "%07X" % i
+          else: fmt = lambda i: str(i)
           lock = threading.Lock()
           S = {"next": LO, "count": 0, "r429": 0, "anom": 0, "hit": None, "stop": False,
                "t0": time.time(), "win": 0, "wint": time.time(), "lastlog": time.time()}
