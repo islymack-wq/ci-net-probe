@@ -154,4 +154,6 @@ jobs:
           print("DONE " + json.dumps({"tag": TAG, "j": JOB_IDX, "ks": KS, "lo": LO, "hi": HI,
                                        "count": S["count"], "elapsed": round(el, 1), "rate": round(S["count"] / max(el, 0.1), 1),
                                        "r429": S["r429"], "anom": S["anom"], "hit": S["hit"]}), flush=True)
+          if S["hit"]:
+              sys.exit(42)
           PY
